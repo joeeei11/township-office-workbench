@@ -1,0 +1,43 @@
+.undo-toast {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: calc(136rpx + env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #141518;
+  color: #FFFFFF;
+  border-radius: 999rpx;
+  padding: 20rpx 32rpx;
+  box-shadow: 0 16rpx 40rpx rgba(20, 21, 24, 0.28);
+}
+
+.undo-toast__msg {
+  font-size: 24rpx;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 16rpx;
+}
+
+.undo-toast__actions {
+  display: flex;
+  align-items: center;
+}
+
+.undo-toast__undo {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #F3B95F;
+  padding: 4rpx 12rpx;
+}
+
+.undo-toast__close {
+  font-size: 32rpx;
+  color: #9CA3AF;
+  padding: 0 8rpx;
+  margin-left: 8rpx;
+}

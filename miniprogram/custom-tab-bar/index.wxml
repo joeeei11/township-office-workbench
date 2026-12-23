@@ -1,0 +1,13 @@
+<view class="dock-wrap">
+  <view class="dock">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="dock__item {{selected === index ? 'dock__item--active' : ''}}"
+      data-index="{{index}}"
+      bind:tap="onSwitchTab"
+    >
+      <text class="dock__text {{selected === index ? 'dock__text--active' : ''}}">{{item.text}}</text>
+    </view>
+  </view>
+</view>

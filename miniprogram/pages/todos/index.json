@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "今日待办",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "task-card": "/components/task-card/index",
+    "quick-add-sheet": "/components/quick-add-sheet/index",
+    "sync-badge": "/components/sync-badge/index",
+    "undo-toast": "/components/undo-toast/index"
+  }
+}

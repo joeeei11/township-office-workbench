@@ -1,0 +1,152 @@
+<view class="wb-page res-page">
+  <view class="res-header wb-row--between">
+    <view>
+      <view class="res-header__title">资料与通讯录</view>
+      <view class="res-header__sub">常用公文模板、台账制度与内部联系</view>
+    </view>
+    <sync-badge />
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="res-search wb-row">
+    <input
+      class="res-search__input"
+      type="text"
+      placeholder="搜索标题、正文、姓名或电话..."
+      value="{{searchInput}}"
+      confirm-type="search"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+    <view wx:if="{{searchInput}}" class="res-search__clear" bind:tap="onSearchClear">清除</view>
+    <view class="res-search__btn" bind:tap="onSearchConfirm">检索</view>
+  </view>
+
+  <!-- 5 分类标签 -->
+  <scroll-view class="res-cats" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+    <view class="res-cats__inner">
+      <view
+        wx:for="{{categories}}"
+        wx:key="slug"
+        class="res-cat {{activeSlug === item.slug ? 'res-cat--active' : ''}}"
+        data-slug="{{item.slug}}"
+        bind:tap="onCategoryTap"
+      >
+        <text class="res-cat__name">{{item.name}}</text>
+        <text class="res-cat__count">{{item.entryCount}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{errorMsg}}" class="wb-card wb-card--danger res-error">
+    {{errorMsg}}
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading && entries.length === 0 && directoryFiltered.length === 0}}" class="wb-empty">
+    正在加载资料...
+  </view>
+
+  <!-- 内部通讯录视图 -->
+  <view wx:if="{{activeSlug === 'contacts'}}" class="res-section">
+    <view wx:if="{{directoryFiltered.length > 0}}" class="res-dir-list">
+      <view wx:for="{{directoryFiltered}}" wx:key="id" class="wb-card res-person">
+        <view class="res-person__head wb-row--between">
+          <view class="wb-row">
+            <view class="res-person__avatar">{{item.displayName[0]}}</view>
+            <view class="res-person__meta">
+              <view class="wb-row">
+                <text class="res-person__name">{{item.displayName}}</text>
+                <text wx:if="{{item.role === 'admin'}}" class="wb-badge wb-badge--supervision res-person__badge">管理员</text>
+              </view>
+              <view class="res-person__title">{{item.title || '办公室干事'}}</view>
+            </view>
+          </view>
+          <view wx:if="{{item.abPartner}}" class="wb-badge wb-badge--normal">AB角：{{item.abPartner}}</view>
+        </view>
+
+        <view wx:if="{{item.officePhone || item.mobilePhone}}" class="res-person__phones">
+          <view wx:if="{{item.officePhone}}" class="res-phone wb-row--between">
+            <view class="res-phone__info">
+              <text class="res-phone__label">办公电话</text>
+              <text class="res-phone__num">{{item.officePhone}}</text>
+            </view>
+            <view class="res-phone__actions wb-row">
+              <view class="res-chip" data-text="{{item.officePhone}}" data-label="办公电话" bind:tap="onCopyText">复制</view>
+              <view class="res-chip res-chip--primary" data-phone="{{item.officePhone}}" bind:tap="onCallPhone">拨打</view>
+            </view>
+          </view>
+          <view wx:if="{{item.mobilePhone}}" class="res-phone wb-row--between">
+            <view class="res-phone__info">
+              <text class="res-phone__label">移动电话</text>
+              <text class="res-phone__num">{{item.mobilePhone}}</text>
+            </view>
+            <view class="res-phone__actions wb-row">
+              <view class="res-chip" data-text="{{item.mobilePhone}}" data-label="手机号" bind:tap="onCopyText">复制</view>
+              <view class="res-chip res-chip--primary" data-phone="{{item.mobilePhone}}" bind:tap="onCallPhone">拨打</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{!loading && entries.length === 0}}" class="wb-empty">
+      未找到匹配的内部联系人
+    </view>
+  </view>
+
+  <!-- 通用资料条目列表 -->
+  <view wx:if="{{entries.length > 0}}" class="res-list">
+    <view wx:for="{{entries}}" wx:key="id" class="wb-card res-entry">
+      <view class="res-entry__head wb-row--between">
+        <view class="res-entry__title">{{item.title}}</view>
+        <text wx:if="{{item.payloadType === 'file'}}" class="wb-badge wb-badge--normal">{{item.fileExt || '附件'}}</text>
+        <text wx:elif="{{item.payloadType === 'link'}}" class="wb-badge wb-badge--gold res-badge--link">外部链接</text>
+        <text wx:else class="wb-badge wb-badge--done">速查正文</text>
+      </view>
+
+      <view wx:if="{{item.description}}" class="res-entry__desc">{{item.description}}</view>
+
+      <!-- content 内联展示与复制 -->
+      <view wx:if="{{item.payloadType === 'content'}}" class="res-entry__body">
+        <text class="res-entry__content" user-select="{{true}}">{{item.contentText || '（暂无正文内容）'}}</text>
+        <view class="res-entry__footer wb-row--between">
+          <text class="res-entry__time">{{item.updatedDateText ? '更新于 ' + item.updatedDateText : ''}}</text>
+          <view class="res-chip res-chip--primary" data-text="{{item.contentText}}" data-label="正文" bind:tap="onCopyText">复制内容</view>
+        </view>
+      </view>
+
+      <!-- link URL 展示与复制 -->
+      <view wx:elif="{{item.payloadType === 'link'}}" class="res-entry__body">
+        <view class="res-entry__url" user-select="{{true}}">{{item.url}}</view>
+        <view class="res-entry__footer wb-row--between">
+          <text class="res-entry__time">{{item.updatedDateText ? '更新于 ' + item.updatedDateText : ''}}</text>
+          <view class="res-chip res-chip--primary" data-text="{{item.url}}" data-label="链接" bind:tap="onCopyText">复制链接</view>
+        </view>
+      </view>
+
+      <!-- file 附件下载预览 -->
+      <view wx:elif="{{item.payloadType === 'file'}}" class="res-entry__body">
+        <view class="res-file wb-row--between">
+          <view class="res-file__meta">
+            <view class="res-file__name">{{item.originalName || item.title}}</view>
+            <view class="res-file__sub">
+              <text wx:if="{{item.sizeText}}">{{item.sizeText}}</text>
+              <text wx:if="{{item.sizeText && item.updatedDateText}}"> · </text>
+              <text wx:if="{{item.updatedDateText}}">更新于 {{item.updatedDateText}}</text>
+            </view>
+          </view>
+          <view
+            class="res-chip res-chip--primary {{downloadingId === item.id ? 'res-chip--disabled' : ''}}"
+            data-id="{{item.id}}"
+            bind:tap="onOpenFile"
+          >{{downloadingId === item.id ? '加载中...' : '预览/打开'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{activeSlug !== 'contacts' && !loading && !errorMsg}}" class="wb-empty">
+    该分类下暂无资料
+  </view>
+</view>

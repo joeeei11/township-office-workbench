@@ -1,0 +1,10 @@
+{
+  "name": "乡镇党政办公室协同工作台",
+  "short_name": "党政办工作台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6FA",
+  "theme_color": "#0F2D59",
+  "lang": "zh-CN",
+  "icons": []
+}

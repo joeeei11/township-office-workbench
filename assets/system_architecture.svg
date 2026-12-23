@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="乡镇党政办公室协同工作台系统架构图">
+  <defs>
+    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#CBD5E1" opacity="0.55" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="470" fill="#FFFFFF" />
+  <rect width="1120" height="470" fill="url(#dotGrid)" />
+
+  <!-- Title -->
+  <text x="48" y="42" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="19" font-weight="700" fill="#0F172A">系统整体架构 · 桌面端 / 微信 H5 / 原生小程序共用统一服务底座</text>
+  <text x="48" y="64" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#64748B">单容器自托管部署 · 统一 Task 与 Recurrence 数据模型 · SSE / WebSocket 双通道实时同步</text>
+
+  <!-- Layer 1: Clients -->
+  <text x="48" y="100" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#475569" letter-spacing="1">01 · 客户端层 (CLIENTS)</text>
+
+  <!-- Web + H5 Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="48" y="112" width="496" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="48" y="112" width="5" height="72" rx="2.5" fill="#164687" />
+    <text x="72" y="142" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0F172A">Web 桌面工作台 + 微信 H5 手机端 (web/)</text>
+    <text x="72" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#64748B">React 19 · Vite 6 · Tailwind CSS 4 · 总览 / 待办 / 督办 / 日历 / 资料 / AI 周小结 / 后台设置</text>
+  </g>
+
+  <!-- Native Mini Program Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="576" y="112" width="496" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="576" y="112" width="5" height="72" rx="2.5" fill="#141518" />
+    <text x="600" y="142" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#0F172A">原生微信小程序端 V2 (miniprogram/)</text>
+    <text x="600" y="164" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12" fill="#64748B">ES6+ 原生 JS / WXML / WXSS · 黑曜石悬浮底栏 · wx.login 自绑定 · 原生拨号与文档预览</text>
+  </g>
+
+  <!-- Connectors Layer 1 -> Bus -->
+  <line x1="296" y1="184" x2="296" y2="210" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" />
+  <line x1="824" y1="184" x2="824" y2="210" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" />
+
+  <!-- Layer 2: Transport Bus -->
+  <rect x="48" y="210" width="1024" height="44" rx="10" fill="#0F2D59" />
+  <text x="560" y="237" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="600" fill="#F8FAFC">统一通信总线：REST JSON (/api/v1/*)   ·   Web 实时推流 SSE (/api/v1/events)   ·   小程序长连接 WebSocket (/api/v1/ws)   ·   15s 轮询兜底</text>
+
+  <!-- Connectors Bus -> Layer 3 -->
+  <line x1="176" y1="254" x2="176" y2="278" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="432" y1="254" x2="432" y2="278" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="688" y1="254" x2="688" y2="278" stroke="#94A3B8" stroke-width="1.5" />
+  <line x1="944" y1="254" x2="944" y2="278" stroke="#94A3B8" stroke-width="1.5" />
+
+  <!-- Layer 3: Server Core -->
+  <text x="48" y="272" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#475569" letter-spacing="1">02 · 服务端核心 (HONO + NODE.JS 24)</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="48" y="282" width="240" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="48" y="282" width="5" height="72" rx="2.5" fill="#164687" />
+    <text x="68" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#0F172A">鉴权与 RBAC</text>
+    <text x="68" y="333" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">30天 Session · 微信 code2Session</text>
+    <text x="68" y="347" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">5分钟一次性 bindTicket 自绑定</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="309" y="282" width="240" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="309" y="282" width="5" height="72" rx="2.5" fill="#B45309" />
+    <text x="329" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#0F172A">统一任务与周期引擎</text>
+    <text x="329" y="333" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">常规 / 临时 / 督办 单表驱动</text>
+    <text x="329" y="347" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">幂等周期实例 · 留痕 · Excel 导出</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="570" y="282" width="240" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="570" y="282" width="5" height="72" rx="2.5" fill="#3B5BDB" />
+    <text x="590" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#0F172A">双模式 AI 周报小结</text>
+    <text x="590" y="333" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">确定性规则初稿 (零外网依赖)</text>
+    <text x="590" y="347" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">OpenAI 兼容润色 · 超时优雅回退</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="831" y="282" width="241" height="72" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="831" y="282" width="5" height="72" rx="2.5" fill="#15803D" />
+    <text x="851" y="311" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#0F172A">资料存储与事件总线</text>
+    <text x="851" y="333" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">StorageAdapter (MIME / 20MB 校验)</text>
+    <text x="851" y="347" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#64748B">EventBus 统一分发 SSE + WS</text>
+  </g>
+
+  <!-- Layer 4: Persistence -->
+  <text x="48" y="388" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#475569" letter-spacing="1">03 · 持久化存储层 (/app/data)</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="48" y="398" width="496" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="296" y="427" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">SQLite WAL (Node 24 内置 node:sqlite DatabaseSync)</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="576" y="398" width="496" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="824" y="427" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">本地附件目录 (UUID 安全存储键 · 防路径穿越 · 可扩展 OSS/S3)</text>
+  </g>
+</svg>

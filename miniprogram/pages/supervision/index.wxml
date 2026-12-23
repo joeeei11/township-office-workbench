@@ -1,0 +1,212 @@
+<view class="wb-page sup-page">
+  <!-- 顶部标题与同步状态 -->
+  <view class="sup-header">
+    <view class="sup-header__main">
+      <view class="sup-header__title-wrap">
+        <text class="sup-header__title">重点督办台账</text>
+        <text class="sup-header__sub">共 {{counts.all}} 项 · 已逾期 {{counts.overdue}} 项</text>
+      </view>
+      <sync-badge />
+    </view>
+
+    <view wx:if="{{isAdmin}}" class="sup-header__action">
+      <button class="wb-btn wb-btn--gold sup-add-btn" catch:tap="openAddSheet">
+        + 新增督办
+      </button>
+    </view>
+  </view>
+
+  <!-- 关键词搜索栏 -->
+  <view class="sup-search">
+    <text class="sup-search__icon">⌕</text>
+    <input
+      class="sup-search__input"
+      type="text"
+      value="{{keyword}}"
+      placeholder="搜索督办标题、责任人或存在问题"
+      placeholder-class="sup-search__placeholder"
+      confirm-type="search"
+      bindinput="onSearchInput"
+    />
+    <view wx:if="{{keyword}}" class="sup-search__clear" catch:tap="onSearchClear">×</view>
+  </view>
+
+  <!-- 状态筛选胶囊 -->
+  <scroll-view class="sup-filters" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+    <view class="sup-filters__inner">
+      <view
+        wx:for="{{filterTabs}}"
+        wx:key="key"
+        class="sup-pill {{activeFilter === item.key ? (item.key === 'overdue' ? 'sup-pill--danger-active' : 'sup-pill--active') : ''}}"
+        data-key="{{item.key}}"
+        bind:tap="onFilterTap"
+      >
+        <text class="sup-pill__label">{{item.label}}</text>
+        <text class="sup-pill__count {{activeFilter === item.key ? 'sup-pill__count--active' : (item.key === 'overdue' && item.count > 0 ? 'sup-pill__count--danger' : '')}}">{{item.count}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{errorMsg}}" class="wb-card wb-card--danger sup-error">
+    <text class="sup-error__text">{{errorMsg}}</text>
+    <button class="wb-btn wb-btn--ghost sup-error__btn" bind:tap="loadData">重新加载</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="wb-empty">
+    <text>正在加载督办台账...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{filteredTasks.length === 0}}" class="wb-card sup-empty">
+    <text class="sup-empty__title">暂无匹配的督办事项</text>
+    <text class="sup-empty__desc">{{keyword ? '试试更换关键词或切换筛选状态' : '当前筛选分类下没有记录'}}</text>
+  </view>
+
+  <!-- 竖向督办卡片流 -->
+  <view wx:else class="sup-list">
+    <view
+      wx:for="{{filteredTasks}}"
+      wx:key="id"
+      class="wb-card sup-card {{item.isOverdue ? 'sup-card--overdue' : (item.status === 'completed' ? 'sup-card--done' : '')}}"
+      data-id="{{item.id}}"
+      bind:tap="openDetail"
+    >
+      <view class="sup-card__top">
+        <view class="sup-card__badges">
+          <view wx:if="{{item.isOverdue}}" class="wb-badge wb-badge--overdue sup-card__badge">
+            已逾期 {{item.overdueDays}} 天
+          </view>
+          <view class="wb-badge {{item.statusBadgeClass}} sup-card__badge">
+            {{item.statusLabel}}
+          </view>
+        </view>
+        <text class="sup-card__due {{item.isOverdue ? 'sup-card__due--overdue' : ''}}">
+          限期 {{item.dueDateDisplay}}
+        </text>
+      </view>
+
+      <view class="sup-card__title {{item.status === 'completed' ? 'sup-card__title--done' : ''}}">
+        {{item.title}}
+      </view>
+
+      <view class="sup-progress">
+        <view class="sup-progress__track">
+          <view class="sup-progress__fill" style="width: {{item.progressPercent}}%; background-color: {{item.progressColor}};"></view>
+        </view>
+        <text class="sup-progress__pct">{{item.progressPercent}}%</text>
+      </view>
+
+      <view class="sup-card__meta">
+        <view class="sup-card__meta-item">
+          <text class="sup-card__meta-label">责任人：</text>
+          <text class="sup-card__meta-value">{{item.assigneeDisplay}}</text>
+        </view>
+        <text wx:if="{{item.frequencyLabel}}" class="sup-card__freq">{{item.frequencyLabel}}</text>
+      </view>
+
+      <view wx:if="{{item.issueExcerpt}}" class="sup-card__issue {{item.isOverdue ? 'sup-card__issue--overdue' : ''}}">
+        <text class="sup-card__issue-label">存在问题：</text>
+        <text class="sup-card__issue-text">{{item.issueExcerpt}}</text>
+      </view>
+
+      <view class="sup-card__footer">
+        <text class="sup-card__hint">点击查看详情与更新进展</text>
+        <text class="sup-card__arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理员新增督办底部抽屉（自包含） -->
+  <view wx:if="{{showAddSheet}}" class="sup-sheet-mask" catch:tap="closeAddSheet">
+    <view class="sup-sheet" catch:tap="noop">
+      <view class="sup-sheet__header">
+        <text class="sup-sheet__title">新增重点督办</text>
+        <view class="sup-sheet__close" catch:tap="closeAddSheet">×</view>
+      </view>
+
+      <scroll-view class="sup-sheet__body" scroll-y="{{true}}">
+        <view class="sup-field">
+          <text class="sup-field__label">督办事项内容 *</text>
+          <textarea
+            class="sup-field__textarea"
+            value="{{form.title}}"
+            placeholder="请输入需要重点督办的工作事项"
+            maxlength="200"
+            auto-height="{{true}}"
+            data-field="title"
+            bindinput="onFormInput"
+          />
+        </view>
+
+        <view class="sup-field-row">
+          <view class="sup-field sup-field--half">
+            <text class="sup-field__label">办结时限</text>
+            <picker mode="date" value="{{form.dueDate}}" bindchange="onDateChange">
+              <view class="sup-field__picker">
+                <text>{{form.dueDate || '请选择日期'}}</text>
+                <text class="sup-field__picker-arrow">▾</text>
+              </view>
+            </picker>
+          </view>
+
+          <view class="sup-field sup-field--half">
+            <text class="sup-field__label">推进状态</text>
+            <picker range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+              <view class="sup-field__picker">
+                <text>{{statusOptions[statusIndex].label}}</text>
+                <text class="sup-field__picker-arrow">▾</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="sup-field">
+          <text class="sup-field__label">责任人</text>
+          <picker range="{{directory}}" range-key="displayName" value="{{assigneeIndex}}" bindchange="onAssigneeChange">
+            <view class="sup-field__picker">
+              <text>{{directory.length > 0 ? directory[assigneeIndex].displayName : '默认当前管理员'}}</text>
+              <text class="sup-field__picker-arrow">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="sup-field">
+          <text class="sup-field__label">存在问题（选填）</text>
+          <textarea
+            class="sup-field__textarea"
+            value="{{form.issueNote}}"
+            placeholder="如有堵点、需协调事项或滞后原因，请简要说明"
+            maxlength="1000"
+            data-field="issueNote"
+            bindinput="onFormInput"
+          />
+        </view>
+
+        <view class="sup-field">
+          <text class="sup-field__label">备注说明（选填）</text>
+          <textarea
+            class="sup-field__textarea sup-field__textarea--sm"
+            value="{{form.remark}}"
+            placeholder="补充背景、交办来源或配合科室"
+            maxlength="1000"
+            data-field="remark"
+            bindinput="onFormInput"
+          />
+        </view>
+      </scroll-view>
+
+      <view class="sup-sheet__footer">
+        <button class="wb-btn wb-btn--ghost sup-sheet__btn" catch:tap="closeAddSheet">取消</button>
+        <button
+          class="wb-btn wb-btn--primary sup-sheet__btn sup-sheet__btn--primary"
+          disabled="{{submitting}}"
+          catch:tap="submitNewSupervision"
+        >
+          {{submitting ? '提交中...' : '创建督办'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

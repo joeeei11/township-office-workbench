@@ -1,0 +1,47 @@
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(28rpx + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 800;
+}
+
+.dock {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: #141518;
+  border-radius: 999rpx;
+  padding: 12rpx;
+  box-shadow: 0 18rpx 44rpx rgba(20, 21, 24, 0.28);
+}
+
+.dock__item {
+  min-width: 112rpx;
+  height: 68rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock__item--active {
+  background-color: #FFFFFF;
+}
+
+.dock__text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #9CA3AF;
+  line-height: 1;
+}
+
+.dock__text--active {
+  color: #141518;
+  font-weight: 700;
+}

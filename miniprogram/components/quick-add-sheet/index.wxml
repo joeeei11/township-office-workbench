@@ -1,0 +1,114 @@
+<view wx:if="{{visible}}" class="quick-sheet__mask" bind:tap="onClose">
+  <view class="quick-sheet__panel" catch:tap="noop">
+    <view class="quick-sheet__handle"></view>
+
+    <view class="quick-sheet__header">
+      <text class="quick-sheet__title">新建任务</text>
+      <text class="quick-sheet__close" bind:tap="onClose">取消</text>
+    </view>
+
+    <scroll-view scroll-y class="quick-sheet__scroll">
+      <view class="quick-sheet__field">
+        <text class="quick-sheet__label">任务类型</text>
+        <view wx:if="{{isAdmin}}" class="quick-sheet__type-row">
+          <view
+            class="quick-sheet__type-btn {{taskType === 'adhoc' ? 'quick-sheet__type-btn--active' : ''}}"
+            data-type="adhoc"
+            bind:tap="onTypeSelect"
+          >
+            临时任务
+          </view>
+          <view
+            class="quick-sheet__type-btn {{taskType === 'supervision' ? 'quick-sheet__type-btn--gold' : ''}}"
+            data-type="supervision"
+            bind:tap="onTypeSelect"
+          >
+            重点督办
+          </view>
+        </view>
+        <view wx:else class="quick-sheet__readonly-pill">临时任务（科员权限）</view>
+      </view>
+
+      <view class="quick-sheet__field">
+        <text class="quick-sheet__label">任务内容 <text class="quick-sheet__req">*</text></text>
+        <textarea
+          class="quick-sheet__textarea"
+          placeholder="请输入具体任务事项..."
+          value="{{title}}"
+          maxlength="200"
+          auto-height
+          bindinput="onTitleInput"
+        />
+      </view>
+
+      <view class="quick-sheet__row-2">
+        <view class="quick-sheet__field quick-sheet__field--half">
+          <text class="quick-sheet__label">办结时限</text>
+          <picker mode="date" value="{{dueDate}}" bindchange="onDueDateChange">
+            <view class="quick-sheet__picker">{{dueDate || '选择日期'}}</view>
+          </picker>
+        </view>
+
+        <view class="quick-sheet__field quick-sheet__field--half">
+          <text class="quick-sheet__label">责任人</text>
+          <picker
+            mode="selector"
+            range="{{assigneeNames}}"
+            value="{{assigneeIndex}}"
+            bindchange="onAssigneeChange"
+            disabled="{{loadingDirectory || assigneeNames.length === 0}}"
+          >
+            <view class="quick-sheet__picker">
+              {{loadingDirectory ? '加载中...' : (directory[assigneeIndex] ? directory[assigneeIndex].displayName : '选择责任人')}}
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="quick-sheet__field">
+        <text class="quick-sheet__label">任务说明（选填）</text>
+        <textarea
+          class="quick-sheet__textarea quick-sheet__textarea--sm"
+          placeholder="补充背景或要求..."
+          value="{{description}}"
+          maxlength="500"
+          auto-height
+          bindinput="onDescriptionInput"
+        />
+      </view>
+
+      <view wx:if="{{taskType === 'supervision'}}" class="quick-sheet__field">
+        <text class="quick-sheet__label">存在问题（选填）</text>
+        <input
+          class="quick-sheet__input"
+          placeholder="当前存在的堵点或困难"
+          value="{{issueNote}}"
+          maxlength="300"
+          bindinput="onIssueNoteInput"
+        />
+      </view>
+
+      <view class="quick-sheet__field">
+        <text class="quick-sheet__label">备注（选填）</text>
+        <input
+          class="quick-sheet__input"
+          placeholder="其他备注信息"
+          value="{{remark}}"
+          maxlength="300"
+          bindinput="onRemarkInput"
+        />
+      </view>
+    </scroll-view>
+
+    <view class="quick-sheet__footer">
+      <button
+        class="wb-btn wb-btn--primary quick-sheet__submit"
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+        bind:tap="onSubmit"
+      >
+        {{submitting ? '正在保存...' : '保存并创建'}}
+      </button>
+    </view>
+  </view>
+</view>

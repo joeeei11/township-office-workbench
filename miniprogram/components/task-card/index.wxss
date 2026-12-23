@@ -1,0 +1,193 @@
+.task-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  background-color: #FFFFFF;
+  border: 2rpx solid #DCE4EE;
+  border-radius: 18rpx;
+  padding: 20rpx 22rpx 20rpx 10rpx;
+  margin-bottom: 16rpx;
+}
+
+.task-card--compact {
+  padding: 16rpx 18rpx 16rpx 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.task-card--overdue {
+  background-color: #FDF2F3;
+  border-color: #F5C6CA;
+  border-left: 8rpx solid #C9353F;
+}
+
+.task-card--done {
+  background-color: #F8FAFC;
+  border-color: #E2E8F0;
+  opacity: 0.78;
+}
+
+.task-card__check-area {
+  padding: 6rpx 16rpx 16rpx 14rpx;
+  flex-shrink: 0;
+}
+
+.task-card__checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 3rpx solid #94A3B8;
+  background-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-card__checkbox--overdue {
+  border-color: #C9353F;
+}
+
+.task-card__checkbox--done {
+  background-color: #167A4B;
+  border-color: #167A4B;
+}
+
+.task-card__checkmark {
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.task-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-card__badges {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 8rpx;
+}
+
+.task-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.task-card__tag--supervision {
+  background-color: #FBF5E6;
+  color: #946B1E;
+  border: 2rpx solid #C89B3C;
+}
+
+.task-card__tag--routine {
+  background-color: #ECF3FC;
+  color: #1D5FB8;
+}
+
+.task-card__tag--adhoc {
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+.task-card__overdue-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  background-color: #C9353F;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.task-card__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.task-card__status--normal {
+  background-color: #ECF3FC;
+  color: #1D5FB8;
+}
+
+.task-card__status--warn {
+  background-color: #FEF6E8;
+  color: #B86E0B;
+}
+
+.task-card__status--review {
+  background-color: #F3EEFC;
+  color: #6B3FA0;
+}
+
+.task-card__status--done {
+  background-color: #ECF8F2;
+  color: #167A4B;
+}
+
+.task-card__title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #111D2E;
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.task-card__title--done {
+  color: #7B8AA0;
+  text-decoration: line-through;
+}
+
+.task-card__meta {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.task-card__meta-item {
+  white-space: nowrap;
+}
+
+.task-card__meta-item--overdue {
+  color: #C9353F;
+  font-weight: 600;
+}
+
+.task-card__meta-dot {
+  margin: 0 8rpx;
+  color: #CBD5E1;
+}
+
+.task-card__issue {
+  margin-top: 10rpx;
+  padding: 8rpx 12rpx;
+  border-radius: 10rpx;
+  background-color: #FEF6E8;
+  font-size: 22rpx;
+  color: #9A5B0A;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.task-card__issue-label {
+  font-weight: 700;
+}

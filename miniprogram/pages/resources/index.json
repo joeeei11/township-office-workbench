@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "资料与通讯录",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "sync-badge": "../../components/sync-badge/index"
+  }
+}

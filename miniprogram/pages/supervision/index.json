@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "督办台账",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "sync-badge": "../../components/sync-badge/index"
+  }
+}

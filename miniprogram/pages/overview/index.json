@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "总览 · 党政办协同",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F4F6FA",
+  "usingComponents": {
+    "sync-badge": "../../components/sync-badge/index",
+    "undo-toast": "../../components/undo-toast/index"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "desc": "乡镇党政办公室协同工作台",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

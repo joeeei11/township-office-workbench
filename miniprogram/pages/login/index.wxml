@@ -1,0 +1,101 @@
+<view class="login-page">
+  <view class="login-hero">
+    <view class="login-hero__brand">
+      <view class="login-hero__emblem">政</view>
+      <text class="login-hero__org">{{orgName}}</text>
+      <text class="login-hero__sub">{{mode === 'bind' ? '首次微信登录 · 绑定办公室账号' : '日清日结 · 周调度 · 月复盘'}}</text>
+    </view>
+
+    <view wx:if="{{!showPasswordForm && mode === 'login'}}" class="login-features">
+      <view class="login-feature">
+        <text class="login-feature__title">智能今日待办</text>
+        <text class="login-feature__desc">逾期置顶预警，勾选即办结并支持 5 秒撤销</text>
+      </view>
+      <view class="login-feature login-feature--obsidian">
+        <text class="login-feature__title login-feature__title--light">重点督办闭环跟踪</text>
+        <text class="login-feature__desc login-feature__desc--light">临期 3 天自动浮现待办，全员实时 WebSocket 同步</text>
+      </view>
+      <view class="login-feature">
+        <text class="login-feature__title">AI 周报小结与资料速查</text>
+        <text class="login-feature__desc">真实台账零编造，通讯录一键拨号、附件原生预览</text>
+      </view>
+    </view>
+
+    <view wx:if="{{showPasswordForm || mode === 'bind'}}" class="login-form-card">
+      <view wx:if="{{tipMsg}}" class="login-msg login-msg--tip">{{tipMsg}}</view>
+      <view wx:if="{{errorMsg}}" class="login-msg login-msg--error">{{errorMsg}}</view>
+
+      <view class="login-field">
+        <text class="login-field__label">登录账号</text>
+        <input
+          class="login-field__input"
+          type="text"
+          value="{{username}}"
+          placeholder="请输入账号（如 zhouht）"
+          bindinput="onUsernameInput"
+        />
+      </view>
+
+      <view class="login-field">
+        <text class="login-field__label">登录密码</text>
+        <input
+          class="login-field__input"
+          password="{{true}}"
+          value="{{password}}"
+          placeholder="请输入密码"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <button
+        class="wb-btn wb-btn--primary login-cta"
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+        bind:tap="onSubmitPassword"
+      >
+        {{mode === 'bind' ? '确认绑定并登录' : '登录工作台'}}
+      </button>
+
+      <view class="login-hint">
+        测试账号：管理员 zhouht / admin123 · 科员 sunyl / staff123
+      </view>
+    </view>
+  </view>
+
+  <view class="login-footer">
+    <view wx:if="{{!showPasswordForm && mode === 'login' && tipMsg}}" class="login-msg login-msg--tip">{{tipMsg}}</view>
+    <view wx:if="{{!showPasswordForm && mode === 'login' && errorMsg}}" class="login-msg login-msg--error">{{errorMsg}}</view>
+
+    <block wx:if="{{mode === 'login' && !showPasswordForm}}">
+      <button
+        class="wb-btn wb-btn--primary login-cta"
+        loading="{{wxLoading}}"
+        disabled="{{wxLoading}}"
+        bind:tap="onWechatLogin"
+      >
+        微信一键登录
+      </button>
+      <button class="wb-btn wb-btn--ghost login-cta login-cta--gap" bind:tap="onShowPasswordForm">
+        使用账号密码登录
+      </button>
+      <text class="login-foot-note">首次微信登录将自动引导绑定办公室账号</text>
+    </block>
+
+    <block wx:elif="{{mode === 'bind'}}">
+      <button class="wb-btn wb-btn--ghost login-cta" bind:tap="onCancelBind">
+        返回登录首页
+      </button>
+    </block>
+
+    <block wx:else>
+      <button
+        class="wb-btn wb-btn--soft login-cta"
+        loading="{{wxLoading}}"
+        disabled="{{wxLoading}}"
+        bind:tap="onWechatLogin"
+      >
+        改用微信一键登录
+      </button>
+    </block>
+  </view>
+</view>

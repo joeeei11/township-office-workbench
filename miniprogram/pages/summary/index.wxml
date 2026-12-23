@@ -1,0 +1,112 @@
+<view class="wb-page sum-page">
+  <view class="sum-header">
+    <view class="sum-header__title">本周工作小结</view>
+    <view class="sum-header__sub">基于台账事实自动汇总，支持 AI 润色与一键复制</view>
+  </view>
+
+  <!-- 统计周期选择 -->
+  <view class="wb-card sum-period">
+    <view class="sum-period__row wb-row">
+      <picker mode="date" value="{{periodStart}}" bindchange="onStartDateChange" class="sum-period__picker">
+        <view class="sum-date">
+          <text class="sum-date__label">开始日期</text>
+          <text class="sum-date__value">{{periodStart || '默认本周一'}}</text>
+        </view>
+      </picker>
+      <text class="sum-period__sep">至</text>
+      <picker mode="date" value="{{periodEnd}}" bindchange="onEndDateChange" class="sum-period__picker">
+        <view class="sum-date">
+          <text class="sum-date__label">结束日期</text>
+          <text class="sum-date__value">{{periodEnd || '默认本周日'}}</text>
+        </view>
+      </picker>
+    </view>
+    <button
+      class="wb-btn wb-btn--primary sum-period__btn"
+      loading="{{loadingDraft}}"
+      disabled="{{loadingDraft}}"
+      bind:tap="generateDraft"
+    >{{loadingDraft ? '正在汇总...' : '生成规则初稿'}}</button>
+  </view>
+
+  <!-- 事实统计条 -->
+  <view class="sum-stats">
+    <view class="sum-stat">
+      <text class="sum-stat__num sum-stat__num--blue">{{stats.routineDone}}</text>
+      <text class="sum-stat__label">常规完成</text>
+    </view>
+    <view class="sum-stat">
+      <text class="sum-stat__num sum-stat__num--blue">{{stats.adhocDone}}</text>
+      <text class="sum-stat__label">临时完成</text>
+    </view>
+    <view class="sum-stat">
+      <text class="sum-stat__num sum-stat__num--green">{{stats.supervisionDone}}</text>
+      <text class="sum-stat__label">督办办结</text>
+    </view>
+    <view class="sum-stat">
+      <text class="sum-stat__num sum-stat__num--gold">{{stats.supervisionActive}}</text>
+      <text class="sum-stat__label">督办在办</text>
+    </view>
+    <view class="sum-stat">
+      <text class="sum-stat__num sum-stat__num--red">{{stats.delayedOrOverdueCount}}</text>
+      <text class="sum-stat__label">滞后/逾期</text>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{errorMsg}}" class="wb-card wb-card--danger sum-notice">
+    {{errorMsg}}
+  </view>
+
+  <!-- AI 润色降级提示（非阻断） -->
+  <view wx:if="{{fallbackNotice}}" class="sum-fallback">
+    <text class="sum-fallback__tag">已保留初稿</text>
+    <text class="sum-fallback__text">{{fallbackNotice}}</text>
+  </view>
+
+  <!-- 正文编辑区 -->
+  <view class="wb-card wb-card--gold sum-editor">
+    <view class="sum-editor__head wb-row--between">
+      <view class="sum-editor__title">{{title || '办公室工作周小结'}}</view>
+      <text wx:if="{{mode === 'llm_polished'}}" class="wb-badge wb-badge--supervision">AI 已润色</text>
+      <text wx:elif="{{mode === 'edited'}}" class="wb-badge wb-badge--warn">已手动修改</text>
+      <text wx:else class="wb-badge wb-badge--normal">规则初稿</text>
+    </view>
+
+    <textarea
+      class="sum-editor__textarea"
+      value="{{finalText}}"
+      maxlength="20000"
+      auto-height="{{true}}"
+      placeholder="点击上方「生成规则初稿」汇总本周工作..."
+      bindinput="onTextInput"
+    />
+
+    <view class="sum-editor__meta wb-row--between">
+      <text class="sum-editor__count">统计事项 {{stats.totalSourceCount}} 项</text>
+      <text class="sum-editor__len">{{finalText.length}} 字</text>
+    </view>
+  </view>
+
+  <!-- 操作栏 -->
+  <view class="sum-actions">
+    <view class="sum-actions__row wb-row">
+      <button
+        class="wb-btn wb-btn--gold sum-actions__half"
+        loading="{{polishing}}"
+        disabled="{{polishing || loadingDraft || !ruleDraftText}}"
+        bind:tap="onPolishTap"
+      >{{polishing ? '润色中...' : 'AI 润色成文'}}</button>
+      <button
+        class="wb-btn wb-btn--ghost sum-actions__half"
+        disabled="{{!ruleDraftText || finalText === ruleDraftText}}"
+        bind:tap="onRestoreDraft"
+      >还原初稿</button>
+    </view>
+    <button
+      class="wb-btn wb-btn--primary sum-actions__copy"
+      disabled="{{!finalText}}"
+      bind:tap="onCopySummary"
+    >一键复制</button>
+  </view>
+</view>

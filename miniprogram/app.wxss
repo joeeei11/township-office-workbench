@@ -1,0 +1,150 @@
+/* V2 MiniProgram 极简美学设计令牌（源自 Figma V2 MiniProgram · 极简美学） */
+page {
+  background-color: #F5F6F8;
+  color: #111318;
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  box-sizing: border-box;
+}
+
+view, text, button, input, textarea, scroll-view {
+  box-sizing: border-box;
+}
+
+.wb-page {
+  padding: 24rpx 32rpx calc(188rpx + env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+.wb-card {
+  background-color: #FFFFFF;
+  border: 2rpx solid #EAECEF;
+  border-radius: 40rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 20rpx;
+}
+
+.wb-card--danger {
+  background-color: #FEF0F0;
+  border-color: #FAD7D7;
+}
+
+.wb-card--obsidian {
+  background-color: #141518;
+  border-color: #141518;
+  color: #FFFFFF;
+}
+
+.wb-card--gold {
+  border-color: #EAECEF;
+}
+
+.wb-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111318;
+}
+
+.wb-subtitle {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.wb-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.wb-row--between {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wb-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  padding: 0 32rpx;
+  border: none;
+}
+
+.wb-btn::after {
+  border: none;
+}
+
+.wb-btn--primary {
+  background-color: #141518;
+  color: #FFFFFF;
+}
+
+.wb-btn--soft {
+  background-color: #F1F3F6;
+  color: #111318;
+}
+
+.wb-btn--gold {
+  background-color: #141518;
+  color: #FFFFFF;
+}
+
+.wb-btn--ghost {
+  background-color: #FFFFFF;
+  color: #111318;
+  border: 2rpx solid #EAECEF;
+}
+
+.wb-btn--danger {
+  background-color: #FEF0F0;
+  color: #DC2626;
+  border: 2rpx solid #FAD7D7;
+}
+
+.wb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wb-badge--overdue {
+  background-color: #FEF0F0;
+  color: #DC2626;
+}
+
+.wb-badge--supervision {
+  background-color: #FDF6E7;
+  color: #B45309;
+}
+
+.wb-badge--normal {
+  background-color: #EEF1FF;
+  color: #3B5BDB;
+}
+
+.wb-badge--warn {
+  background-color: #FDF6E7;
+  color: #B45309;
+}
+
+.wb-badge--done {
+  background-color: #EAF8F0;
+  color: #15803D;
+}
+
+.wb-empty {
+  text-align: center;
+  padding: 64rpx 24rpx;
+  font-size: 26rpx;
+  color: #9CA3AF;
+}

@@ -1,0 +1,7 @@
+<view wx:if="{{visible}}" class="undo-toast">
+  <text class="undo-toast__msg">{{message}}</text>
+  <view class="undo-toast__actions">
+    <text class="undo-toast__undo" catch:tap="onUndoTap">撤销</text>
+    <text class="undo-toast__close" catch:tap="onDismissTap">×</text>
+  </view>
+</view>

@@ -1,0 +1,4 @@
+<view class="sync-badge {{status === 'ws' ? 'sync-badge--live' : 'sync-badge--poll'}}">
+  <view class="sync-badge__dot {{status === 'ws' ? 'sync-badge__dot--live' : 'sync-badge__dot--poll'}}"></view>
+  <text class="sync-badge__text">{{status === 'ws' ? '实时同步' : '轮询同步'}}{{lastSyncTime ? ' · ' + lastSyncTime : ''}}</text>
+</view>

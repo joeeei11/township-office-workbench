@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F4F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDF2F8;
+  --border-default: #DCE4EE;
+  --border-strong: #C2CFE0;
+  --brand-navy-900: #0F2D59;
+  --brand-navy-700: #164687;
+  --brand-navy-100: #E8F0FA;
+  --accent-gold: #C89B3C;
+  --accent-gold-soft: #FBF5E6;
+  --text-primary: #111D2E;
+  --text-secondary: #4B5B73;
+  --text-muted: #7B8AA0;
+  --status-overdue: #C9353F;
+  --status-overdue-bg: #FDF2F3;
+  --status-overdue-border: #F5C6CA;
+  --status-completed: #167A4B;
+  --status-completed-bg: #ECF8F2;
+  --status-warning: #B86E0B;
+  --status-warning-bg: #FEF6E8;
+  --status-progress: #1D5FB8;
+  --status-progress-bg: #ECF3FC;
+}
+
+body {
+  font-family: "Noto Sans SC", "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

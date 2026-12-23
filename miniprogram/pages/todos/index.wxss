@@ -1,0 +1,166 @@
+.todos__header {
+  margin-bottom: 24rpx;
+}
+
+.todos__date {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #111318;
+  line-height: 1.2;
+}
+
+.todos__sub {
+  font-size: 24rpx;
+  color: #6B7280;
+  margin-top: 6rpx;
+}
+
+.todos__filters {
+  width: 100%;
+  margin-bottom: 24rpx;
+  white-space: nowrap;
+}
+
+.todos__filter-row {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  padding-bottom: 4rpx;
+}
+
+.todos__pill {
+  display: inline-flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 26rpx;
+  margin-right: 14rpx;
+  border-radius: 999rpx;
+  background-color: #FFFFFF;
+  border: 2rpx solid #EAECEF;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+
+.todos__pill--active {
+  background-color: #141518;
+  border-color: #141518;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.todos__pill--overdue:not(.todos__pill--active) {
+  border-color: #FAD7D7;
+  background-color: #FEF0F0;
+  color: #DC2626;
+}
+
+.todos__pill-count {
+  margin-left: 8rpx;
+  font-size: 22rpx;
+  opacity: 0.85;
+}
+
+.todos__section {
+  margin-bottom: 24rpx;
+}
+
+.todos__overdue-banner {
+  display: flex;
+  align-items: center;
+  background-color: #FEF0F0;
+  border: 2rpx solid #FAD7D7;
+  border-radius: 24rpx;
+  padding: 16rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.todos__overdue-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background-color: #DC2626;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+
+.todos__overdue-title {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #DC2626;
+}
+
+.todos__clear-banner {
+  display: flex;
+  align-items: center;
+  background-color: #EAF8F0;
+  border-radius: 24rpx;
+  padding: 18rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.todos__clear-icon {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #15803D;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  margin-right: 14rpx;
+}
+
+.todos__clear-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #15803D;
+}
+
+.todos__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+  padding: 0 4rpx;
+}
+
+.todos__section-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #111318;
+}
+
+.todos__section-count {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.todos__spacer {
+  height: 140rpx;
+}
+
+.todos__fab {
+  position: fixed;
+  right: 36rpx;
+  bottom: calc(138rpx + env(safe-area-inset-bottom));
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 999rpx;
+  background-color: #141518;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14rpx 36rpx rgba(20, 21, 24, 0.3);
+  z-index: 700;
+}
+
+.todos__fab-plus {
+  color: #FFFFFF;
+  font-size: 52rpx;
+  font-weight: 400;
+  line-height: 1;
+  margin-top: -4rpx;
+}

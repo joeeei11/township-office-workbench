@@ -1,0 +1,100 @@
+<view class="wb-page todos">
+  <!-- 顶部日期与同步状态栏 -->
+  <view class="todos__header">
+    <view class="wb-row--between">
+      <view>
+        <view class="todos__date">{{today || '今日'}}{{weekday ? ' · ' + weekday : ''}}</view>
+        <view class="todos__sub">共 {{counts.all}} 项待跟进 · 逾期 {{counts.overdue}} 项</view>
+      </view>
+      <sync-badge />
+    </view>
+  </view>
+
+  <!-- 筛选胶囊 -->
+  <scroll-view scroll-x class="todos__filters" enable-flex>
+    <view class="todos__filter-row">
+      <view
+        wx:for="{{filters}}"
+        wx:key="key"
+        class="todos__pill {{activeFilter === item.key ? 'todos__pill--active' : ''}} {{item.key === 'overdue' && counts.overdue > 0 ? 'todos__pill--overdue' : ''}}"
+        data-key="{{item.key}}"
+        bind:tap="onFilterTap"
+      >
+        <text>{{item.label}}</text>
+        <text class="todos__pill-count">{{counts[item.key] || 0}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 逾期置顶红区 / 绿色无逾期横幅 -->
+  <block wx:if="{{activeFilter === 'all' || activeFilter === 'overdue'}}">
+    <view wx:if="{{overdueItems.length > 0}}" class="todos__section">
+      <view class="todos__overdue-banner">
+        <view class="todos__overdue-dot"></view>
+        <text class="todos__overdue-title">逾期未办结 · 需优先处置（{{overdueItems.length}}项）</text>
+      </view>
+      <task-card
+        wx:for="{{overdueItems}}"
+        wx:key="id"
+        task="{{item}}"
+        bind:toggle="onTaskToggle"
+        bind:select="onTaskSelect"
+      />
+    </view>
+
+    <view wx:elif="{{counts.overdue === 0 && loaded}}" class="todos__clear-banner">
+      <text class="todos__clear-icon">✓</text>
+      <text class="todos__clear-text">当前无逾期任务，今日推进有序</text>
+    </view>
+  </block>
+
+  <!-- 今日与常规/督办/临时任务列表 -->
+  <block wx:if="{{activeFilter !== 'overdue'}}">
+    <view wx:if="{{normalItems.length > 0}}" class="todos__section">
+      <view class="todos__section-header">
+        <text class="todos__section-title">{{sectionTitle}}</text>
+        <text class="todos__section-count">{{normalItems.length}} 项</text>
+      </view>
+      <task-card
+        wx:for="{{normalItems}}"
+        wx:key="id"
+        task="{{item}}"
+        bind:toggle="onTaskToggle"
+        bind:select="onTaskSelect"
+      />
+    </view>
+
+    <view wx:elif="{{overdueItems.length === 0 && loaded && !loading}}" class="wb-empty">
+      <text>当前筛选下暂无待办任务</text>
+    </view>
+  </block>
+
+  <view wx:if="{{loading && !loaded}}" class="wb-empty">
+    <text>正在加载待办任务...</text>
+  </view>
+
+  <!-- 底部留白避免 FAB 遮挡卡片 -->
+  <view class="todos__spacer"></view>
+
+  <!-- 悬浮新建按钮 -->
+  <view class="todos__fab" bind:tap="onOpenQuickAdd">
+    <text class="todos__fab-plus">+</text>
+  </view>
+
+  <!-- 新建任务底部弹层 -->
+  <quick-add-sheet
+    visible="{{sheetVisible}}"
+    defaultType="adhoc"
+    defaultDueDate="{{today}}"
+    bind:close="onCloseQuickAdd"
+    bind:created="onTaskCreated"
+  />
+
+  <!-- 5秒撤销提示条 -->
+  <undo-toast
+    visible="{{undoVisible}}"
+    message="{{undoMessage}}"
+    bind:undo="onUndoToggle"
+    bind:dismiss="onUndoDismiss"
+  />
+</view>

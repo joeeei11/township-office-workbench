@@ -1,0 +1,215 @@
+<view class="wb-page ov-page">
+  <!-- 极简问候栏 -->
+  <view class="ov-greeting">
+    <view class="ov-greeting__left">
+      <view class="ov-greeting__avatar">{{user ? user.initial : '办'}}</view>
+      <view class="ov-greeting__meta">
+        <text class="ov-greeting__hello">早安，{{user ? user.displayName : '办公人员'}}</text>
+        <text class="ov-greeting__sub">{{today}} {{weekday}}</text>
+      </view>
+    </view>
+    <sync-badge />
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{errorMsg}}" class="wb-card wb-card--danger ov-error">
+    <text class="ov-error__text">{{errorMsg}}</text>
+    <text class="ov-error__retry" bind:tap="loadDashboard">重试</text>
+  </view>
+
+  <!-- 黑曜石脉冲主卡（本月办结率 + 节奏柱 + 逾期条） -->
+  <view class="ov-pulse">
+    <view class="ov-pulse__top">
+      <text class="ov-pulse__label">本月任务办结率 · {{month}}</text>
+      <text class="ov-pulse__trend">共 {{kpis.totalMonth}} 项</text>
+    </view>
+    <text class="ov-pulse__rate">{{completionRate}}%</text>
+    <view class="ov-pulse__bars">
+      <view
+        wx:for="{{pulseBars}}"
+        wx:key="key"
+        class="ov-pulse__bar {{item.cls}}"
+        style="height: {{item.h}}rpx;"
+      ></view>
+    </view>
+    <view
+      wx:if="{{kpis.overdueCount > 0}}"
+      class="ov-pulse__alert"
+      bind:tap="onGoOverdue"
+    >
+      <text class="ov-pulse__alert-text">{{kpis.overdueCount}} 项逾期任务待优先销号</text>
+      <text class="ov-pulse__alert-arrow">></text>
+    </view>
+    <view wx:else class="ov-pulse__ok">
+      <text class="ov-pulse__ok-text">当前无逾期任务 · 保持日清日结好节奏</text>
+    </view>
+  </view>
+
+  <!-- Bento 2列 KPI 网格 -->
+  <view class="ov-section">
+    <view class="wb-row--between ov-section__head">
+      <text class="ov-section__title">本月数据概览</text>
+      <text class="ov-section__sub">点击查看明细</text>
+    </view>
+    <view class="ov-kpi-grid">
+      <view
+        wx:for="{{kpiCards}}"
+        wx:key="key"
+        class="ov-kpi-card ov-kpi-card--{{item.tone}}"
+        data-metric="{{item.key}}"
+        data-label="{{item.label}}"
+        bind:tap="onOpenKpi"
+      >
+        <view class="wb-row--between">
+          <text class="ov-kpi-card__label">{{item.label}}</text>
+          <text class="ov-kpi-card__chevron">></text>
+        </view>
+        <view class="ov-kpi-card__value-row">
+          <text class="ov-kpi-card__value">{{item.value}}</text>
+          <text class="ov-kpi-card__unit">项</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 本周小结快捷卡 -->
+  <view class="wb-card ov-summary-entry" bind:tap="onGoSummary">
+    <view class="ov-summary-entry__body">
+      <text class="ov-summary-entry__title">AI 本周工作小结</text>
+      <text class="ov-summary-entry__desc">真实台账零编造 · 规则初稿与润色一键复制</text>
+    </view>
+    <view class="ov-summary-entry__pill">生成小结</view>
+  </view>
+
+  <!-- 今日待办速览 -->
+  <view class="wb-card ov-todos-card">
+    <view class="wb-row--between ov-card-head">
+      <view class="wb-row">
+        <text class="wb-title">今日待办</text>
+        <text class="ov-count-pill">{{todayTotalCount}}</text>
+      </view>
+      <text class="ov-link" bind:tap="onGoTodos">全部 ></text>
+    </view>
+
+    <view wx:if="{{todayTasks.length === 0}}" class="ov-empty-mini">
+      <text>{{loading ? '正在加载今日待办...' : '今日暂无待办事项'}}</text>
+    </view>
+
+    <view wx:else class="ov-todo-list">
+      <view
+        wx:for="{{todayTasks}}"
+        wx:key="id"
+        class="ov-todo-item {{item.isCompleted ? 'ov-todo-item--done' : ''}}"
+        data-id="{{item.id}}"
+        bind:tap="onOpenTask"
+      >
+        <view
+          class="ov-check {{item.isCompleted ? 'ov-check--checked' : ''}}"
+          data-id="{{item.id}}"
+          catch:tap="onToggleTask"
+        >
+          <text wx:if="{{item.isCompleted}}" class="ov-check__icon">✓</text>
+        </view>
+        <view class="ov-todo-item__body">
+          <text class="ov-todo-item__title {{item.isCompleted ? 'ov-todo-item__title--done' : ''}}">{{item.title}}</text>
+          <view class="ov-todo-item__meta">
+            <text wx:if="{{item.isOverdue}}" class="wb-badge wb-badge--overdue ov-meta-tag">逾期{{item.overdueDays}}天</text>
+            <text wx:elif="{{item.taskType === 'supervision'}}" class="wb-badge wb-badge--supervision ov-meta-tag">督办</text>
+            <text class="ov-todo-item__sub">{{item.assigneeName || '未分配'}} · {{item.shortDueDate}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 办公室资料速查（5分类快捷胶囊） -->
+  <view class="wb-card ov-resources-card">
+    <view class="wb-row--between ov-card-head">
+      <text class="wb-title">办公室资料速查</text>
+      <text class="ov-section__sub">直达分类</text>
+    </view>
+    <view class="ov-chip-grid">
+      <view
+        wx:for="{{resourceCategories}}"
+        wx:key="slug"
+        class="ov-chip"
+        data-slug="{{item.slug}}"
+        bind:tap="onGoResourceCategory"
+      >
+        <text class="ov-chip__label">{{item.shortTag}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 账号状态栏 -->
+  <view class="wb-card ov-account-card">
+    <view class="ov-account-card__info">
+      <view class="ov-account-card__avatar">{{user ? user.initial : '办'}}</view>
+      <view class="ov-account-card__meta">
+        <view class="wb-row">
+          <text class="ov-account-card__name">{{user ? user.displayName : '未登录'}}</text>
+          <text wx:if="{{user}}" class="wb-badge wb-badge--normal ov-account-card__role">{{user.roleLabel}}</text>
+        </view>
+        <text class="ov-account-card__sub">{{user && user.wechatOpenidBound ? '已绑定微信快捷登录' : '账号密码登录'}}</text>
+      </view>
+    </view>
+    <view class="ov-account-card__actions">
+      <button
+        wx:if="{{user && user.wechatOpenidBound}}"
+        class="wb-btn wb-btn--soft ov-account-btn"
+        bind:tap="onUnbindWechat"
+      >解绑微信</button>
+      <button
+        class="wb-btn wb-btn--danger ov-account-btn"
+        bind:tap="onLogout"
+      >退出</button>
+    </view>
+  </view>
+</view>
+
+<!-- KPI 下钻滑出面板 -->
+<view wx:if="{{drillVisible}}" class="ov-mask" catch:tap="closeDrillDown">
+  <view class="ov-sheet" catch:tap="preventBubble">
+    <view class="ov-sheet__handle"></view>
+    <view class="wb-row--between ov-sheet__head">
+      <view class="ov-sheet__title-wrap">
+        <text class="ov-sheet__title">{{drillLabel}}</text>
+        <text class="ov-sheet__sub">{{drillMonth}} · 共 {{drillItems.length}} 项</text>
+      </view>
+      <view class="ov-sheet__close" catch:tap="closeDrillDown">×</view>
+    </view>
+
+    <scroll-view scroll-y class="ov-sheet__body">
+      <view wx:if="{{drillLoading}}" class="wb-empty">正在加载指标明细...</view>
+      <view wx:elif="{{drillError}}" class="wb-empty">{{drillError}}</view>
+      <view wx:elif="{{drillItems.length === 0}}" class="wb-empty">该指标下暂无任务</view>
+      <view wx:else class="ov-drill-list">
+        <view
+          wx:for="{{drillItems}}"
+          wx:key="id"
+          class="ov-drill-item"
+          data-id="{{item.id}}"
+          bind:tap="onOpenTask"
+        >
+          <view class="ov-drill-item__top">
+            <text class="ov-drill-item__title">{{item.title}}</text>
+            <text class="ov-drill-item__arrow">></text>
+          </view>
+          <view class="ov-drill-item__meta">
+            <text wx:if="{{item.isOverdue}}" class="wb-badge wb-badge--overdue ov-meta-tag">逾期{{item.overdueDays}}天</text>
+            <text wx:if="{{item.taskType === 'supervision'}}" class="wb-badge wb-badge--supervision ov-meta-tag">督办</text>
+            <text class="wb-badge {{item.statusClass}} ov-meta-tag">{{item.statusLabel}}</text>
+            <text class="ov-drill-item__sub">{{item.assigneeName || '未分配'}} · 期限 {{item.shortDueDate}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<undo-toast
+  visible="{{undoVisible}}"
+  message="{{undoMessage}}"
+  bind:undo="onUndoToggle"
+  bind:dismiss="onDismissUndo"
+/>

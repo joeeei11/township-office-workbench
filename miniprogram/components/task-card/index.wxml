@@ -1,0 +1,35 @@
+<view
+  class="task-card {{task.isOverdue ? 'task-card--overdue' : ''}} {{isCompleted ? 'task-card--done' : ''}} {{compact ? 'task-card--compact' : ''}}"
+  bind:tap="onCardTap"
+>
+  <view class="task-card__check-area" catch:tap="onToggleTap">
+    <view class="task-card__checkbox {{isCompleted ? 'task-card__checkbox--done' : ''}} {{task.isOverdue && !isCompleted ? 'task-card__checkbox--overdue' : ''}}">
+      <text wx:if="{{isCompleted}}" class="task-card__checkmark">✓</text>
+    </view>
+  </view>
+
+  <view class="task-card__body">
+    <view class="task-card__badges">
+      <text wx:if="{{showType}}" class="task-card__tag {{typeClass}}">{{typeLabel}}</text>
+      <text wx:if="{{task.isOverdue && !isCompleted}}" class="task-card__overdue-badge">已逾期 {{task.overdueDays}}天</text>
+      <text class="task-card__status {{statusClass}}">{{statusLabel}}</text>
+    </view>
+
+    <view class="task-card__title {{isCompleted ? 'task-card__title--done' : ''}}">{{task.title}}</view>
+
+    <view class="task-card__meta">
+      <text class="task-card__meta-item">责任人：{{task.assigneeName || '未指派'}}</text>
+      <text class="task-card__meta-dot">·</text>
+      <text class="task-card__meta-item {{task.isOverdue && !isCompleted ? 'task-card__meta-item--overdue' : ''}}">时限：{{dueLabel}}</text>
+      <block wx:if="{{task.frequencyLabel && task.frequencyLabel !== '单次'}}">
+        <text class="task-card__meta-dot">·</text>
+        <text class="task-card__meta-item">{{task.frequencyLabel}}</text>
+      </block>
+    </view>
+
+    <view wx:if="{{task.issueNote && !compact}}" class="task-card__issue">
+      <text class="task-card__issue-label">问题：</text>
+      <text class="task-card__issue-text">{{task.issueNote}}</text>
+    </view>
+  </view>
+</view>

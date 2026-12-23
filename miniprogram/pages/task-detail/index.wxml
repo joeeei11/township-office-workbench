@@ -1,0 +1,156 @@
+<view class="wb-page detail">
+  <view wx:if="{{loading}}" class="wb-empty">
+    <text>正在加载任务详情...</text>
+  </view>
+
+  <block wx:elif="{{task}}">
+    <!-- 任务概览卡 -->
+    <view class="wb-card {{task.isOverdue ? 'wb-card--danger' : (task.taskType === 'supervision' ? 'wb-card--gold' : '')}}">
+      <view class="detail__badges">
+        <text class="wb-badge {{task.taskType === 'supervision' ? 'wb-badge--supervision' : 'wb-badge--normal'}}">{{typeLabel}}</text>
+        <text wx:if="{{task.isOverdue && task.status !== 'completed'}}" class="wb-badge wb-badge--overdue">已逾期 {{task.overdueDays}}天</text>
+        <text wx:if="{{task.frequencyLabel && task.frequencyLabel !== '单次'}}" class="detail__freq">{{task.frequencyLabel}}</text>
+      </view>
+
+      <view class="detail__title {{task.status === 'completed' ? 'detail__title--done' : ''}}">{{task.title}}</view>
+
+      <view wx:if="{{task.description}}" class="detail__desc">{{task.description}}</view>
+
+      <view class="detail__quick-actions" wx:if="{{canEdit}}">
+        <button
+          class="wb-btn {{task.status === 'completed' ? 'wb-btn--gold' : 'wb-btn--primary'}} detail__toggle-btn"
+          loading="{{toggling}}"
+          disabled="{{toggling}}"
+          bind:tap="onToggleComplete"
+        >
+          {{task.status === 'completed' ? '重新打开任务' : '办结销号'}}
+        </button>
+      </view>
+    </view>
+
+    <!-- 只读提示 -->
+    <view wx:if="{{!canEdit}}" class="detail__readonly-banner">
+      当前为只读视图（仅管理员、责任人或协同人可编辑该任务）
+    </view>
+
+    <!-- 推进信息表单 -->
+    <view class="wb-card">
+      <view class="detail__card-title">推进信息</view>
+
+      <view class="detail__field">
+        <text class="detail__label">当前推进状态</text>
+        <view class="detail__status-grid">
+          <view
+            wx:for="{{statusOptions}}"
+            wx:key="key"
+            class="detail__status-chip {{form.status === item.key ? 'detail__status-chip--active' : ''}} {{!canEdit ? 'detail__status-chip--disabled' : ''}}"
+            data-key="{{item.key}}"
+            bind:tap="onStatusSelect"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+
+      <view class="detail__row-2">
+        <view class="detail__field detail__field--half">
+          <view class="wb-row--between">
+            <text class="detail__label">办结时限</text>
+            <text wx:if="{{canEdit && form.dueDate}}" class="detail__clear-link" bind:tap="onClearDueDate">清除</text>
+          </view>
+          <picker mode="date" value="{{form.dueDate}}" disabled="{{!canEdit}}" bindchange="onDueDateChange">
+            <view class="detail__picker {{!canEdit ? 'detail__picker--disabled' : ''}}">
+              {{form.dueDate || '未设定'}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="detail__field detail__field--half">
+          <text class="detail__label">责任人</text>
+          <picker
+            mode="selector"
+            range="{{assigneeNames}}"
+            value="{{assigneeIndex >= 0 ? assigneeIndex : 0}}"
+            disabled="{{!canEdit || assigneeNames.length === 0}}"
+            bindchange="onAssigneeChange"
+          >
+            <view class="detail__picker {{!canEdit ? 'detail__picker--disabled' : ''}}">
+              {{assigneeIndex >= 0 && directory[assigneeIndex] ? directory[assigneeIndex].displayName : (task.assigneeName || '未指派')}}
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="detail__field">
+        <text class="detail__label">存在问题</text>
+        <textarea
+          class="detail__textarea"
+          placeholder="{{canEdit ? '记录推进中的堵点、困难或需协调事项...' : '暂无记录'}}"
+          value="{{form.issueNote}}"
+          maxlength="1000"
+          auto-height
+          disabled="{{!canEdit}}"
+          bindinput="onIssueInput"
+        />
+      </view>
+
+      <view class="detail__field">
+        <text class="detail__label">备注</text>
+        <textarea
+          class="detail__textarea detail__textarea--sm"
+          placeholder="{{canEdit ? '填写补充备注...' : '暂无备注'}}"
+          value="{{form.remark}}"
+          maxlength="1000"
+          auto-height
+          disabled="{{!canEdit}}"
+          bindinput="onRemarkInput"
+        />
+      </view>
+
+      <view wx:if="{{canEdit}}" class="detail__save-row">
+        <button
+          class="wb-btn wb-btn--primary detail__save-btn"
+          loading="{{saving}}"
+          disabled="{{saving}}"
+          bind:tap="onSave"
+        >
+          {{saving ? '正在保存...' : '保存修改'}}
+        </button>
+      </view>
+
+      <view wx:if="{{canDelete}}" class="detail__delete-row">
+        <button class="wb-btn wb-btn--danger detail__delete-btn" bind:tap="onDeleteTask">
+          删除任务
+        </button>
+      </view>
+    </view>
+
+    <!-- 操作留痕 -->
+    <view class="wb-card">
+      <view class="detail__card-title">操作留痕</view>
+
+      <view wx:if="{{auditLogs.length > 0}}" class="detail__logs">
+        <view wx:for="{{auditLogs}}" wx:key="id" class="detail__log-item">
+          <view class="detail__log-rail">
+            <view class="detail__log-dot"></view>
+            <view wx:if="{{index < auditLogs.length - 1}}" class="detail__log-line"></view>
+          </view>
+          <view class="detail__log-content">
+            <view class="detail__log-summary">{{item.summary}}</view>
+            <view class="detail__log-meta">
+              <text>{{item.actorName || '系统'}}</text>
+              <text class="detail__log-sep">·</text>
+              <text>{{item.formattedTime}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="detail__logs-empty">暂无操作留痕记录</view>
+    </view>
+  </block>
+
+  <view wx:else class="wb-empty">
+    <text>任务不存在或已被删除</text>
+  </view>
+</view>
